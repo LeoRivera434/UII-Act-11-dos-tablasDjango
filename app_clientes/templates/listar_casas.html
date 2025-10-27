@@ -1,0 +1,28 @@
+{% extends 'base.html' %}
+{% block titulo %}Casas | Agencia Inmobiliaria{% endblock %}
+
+{% block contenido %}
+<div class="page-header">
+    <h2>Casas Disponibles</h2>
+    <a href="{% url 'app_clientes:crear_casa' %}" class="btn btn-primary">+ Agregar Casa</a>
+</div>
+
+<ul class="item-grid">
+    {% for casa in casas %}
+    <li class="item-card">
+        <a href="{% url 'app_clientes:detalle_casa' casa.id_casa %}">
+            {% if casa.foto_casa %}
+                <img src="{{ casa.foto_casa.url }}" alt="Foto de {{ casa.direccion }}" class="item-img"> {# Renombrado #}
+            {% else %}
+                <div class="item-placeholder">🏡</div> {# Icono genérico #}
+            {% endif %}
+            <h3>{{ casa.direccion }}</h3>
+            <p class="item-info">{{ casa.ciudad }} - {{ casa.habitaciones }} hab.</p>
+            <p class="item-info"><strong>Precio:</strong> {{ casa.precio }} €</p>
+        </a>
+    </li>
+    {% empty %}
+    <li class="no-items">No hay casas registradas.</li>
+    {% endfor %}
+</ul>
+{% endblock %}

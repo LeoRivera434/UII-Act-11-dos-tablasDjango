@@ -1,0 +1,35 @@
+{% extends 'base.html' %}
+{% block titulo %}{{ cliente.nombre }} {{ cliente.apellido }} | Agencia Inmobiliaria{% endblock %}
+
+{% block contenido %}
+<article class="item-detail"> {# Renombrado #}
+    <div class="item-banner"> {# Renombrado #}
+        <div class="detail-placeholder">👤</div> {# Icono genérico #}
+        <div class="item-info"> {# Renombrado #}
+            <h1>{{ cliente.nombre }} {{ cliente.apellido }}</h1>
+            <h3>ID: {{ cliente.numclie }}</h3>
+            <p><strong>Teléfono:</strong> {{ cliente.telefono }}</p>
+            <p><strong>Correo:</strong> {{ cliente.correo }}</p>
+            <p><strong>Dirección:</strong> {{ cliente.direccion_cliente }}</p>
+        </div>
+    </div>
+
+    <div class="detail-actions">
+        <a href="{% url 'app_clientes:editar_cliente' cliente.numclie %}" class="btn btn-secondary">✏️ Editar Cliente</a>
+        <a href="{% url 'app_clientes:borrar_cliente' cliente.numclie %}" class="btn btn-danger">🗑️ Borrar Cliente</a>
+    </div>
+
+    <section class="related-items-section"> {# Renombrado #}
+        <h2>Casas Adquiridas</h2>
+        {% if casas_cliente %}
+        <ul class="related-list"> {# Renombrado #}
+            {% for casa in casas_cliente %}
+            <li><a href="{% url 'app_clientes:detalle_casa' casa.id_casa %}">{{ casa.direccion }}, {{ casa.ciudad }} ({{ casa.precio }}€)</a></li>
+            {% endfor %}
+        </ul>
+        {% else %}
+        <p class="empty-message">Este cliente no ha adquirido ninguna casa o no está asignado a ninguna.</p>
+        {% endif %}
+    </section>
+</article>
+{% endblock %}

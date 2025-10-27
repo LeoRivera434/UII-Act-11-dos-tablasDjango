@@ -1,0 +1,14 @@
+{% extends 'base.html' %}
+{% block titulo %}Eliminar Cliente | Agencia Inmobiliaria{% endblock %}
+
+{% block contenido %}
+<h2>¿Estás seguro de que quieres borrar a "{{ cliente.nombre }} {{ cliente.apellido }}"?</h2>
+<p>Esta acción eliminará al cliente y desvinculará las casas que tenga asignadas.</p>
+<form method="post">
+    {% csrf_token %}
+    <div class="actions">
+        <button type="submit" class="btn btn-danger">Sí, Borrar Cliente</button>
+        <a href="{% url 'app_clientes:detalle_cliente' cliente.numclie %}" class="btn">Cancelar</a>
+    </div>
+</form>
+{% endblock %}

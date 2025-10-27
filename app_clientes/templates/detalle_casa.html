@@ -1,0 +1,31 @@
+{% extends 'base.html' %}
+{% block titulo %}{{ casa.direccion }} | Agencia Inmobiliaria{% endblock %}
+
+{% block contenido %}
+<article class="item-detail">
+    <div class="item-banner">
+        {% if casa.foto_casa %}
+            <img src="{{ casa.foto_casa.url }}" alt="Foto de {{ casa.direccion }}" class="detail-photo">
+        {% else %}
+            <div class="detail-placeholder">🏡</div>
+        {% endif %}
+        <div class="item-info">
+            <h1>{{ casa.direccion }}</h1>
+            <h3>{{ casa.ciudad }}</h3>
+            <p><strong>Precio:</strong> {{ casa.precio }} €</p>
+            <p><strong>Estado:</strong> {{ casa.estado }}</p>
+            <p><strong>Habitaciones:</strong> {{ casa.habitaciones }}</p>
+            {% if casa.fk_id_cliente %}
+                <p><strong>Propietario/Adquiriente:</strong> <a href="{% url 'app_clientes:detalle_cliente' casa.fk_id_cliente.numclie %}">{{ casa.fk_id_cliente.nombre }} {{ casa.fk_id_cliente.apellido }}</a></p>
+            {% else %}
+                <p><strong>Propietario/Adquiriente:</strong> No asignado</p>
+            {% endif %}
+        </div>
+    </div>
+
+    <div class="detail-actions">
+        <a href="{% url 'app_clientes:editar_casa' casa.id_casa %}" class="btn btn-secondary">✏️ Editar Casa</a>
+        <a href="{% url 'app_clientes:borrar_casa' casa.id_casa %}" class="btn btn-danger">🗑️ Borrar Casa</a>
+    </div>
+</article>
+{% endblock %}

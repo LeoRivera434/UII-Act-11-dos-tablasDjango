@@ -1,0 +1,24 @@
+{% extends 'base.html' %}
+{% block titulo %}Clientes | Agencia Inmobiliaria{% endblock %}
+
+{% block contenido %}
+<div class="page-header">
+    <h2>Clientes Registrados</h2>
+    <a href="{% url 'app_clientes:crear_cliente' %}" class="btn btn-primary">+ Agregar Cliente</a>
+</div>
+
+<ul class="item-grid"> {# Renombrado a item-grid para ser más genérico #}
+    {% for cliente in clientes %}
+    <li class="item-card"> {# Renombrado a item-card #}
+        <a href="{% url 'app_clientes:detalle_cliente' cliente.numclie %}">
+            <div class="item-placeholder">👤</div> {# Icono genérico #}
+            <h3>{{ cliente.nombre }} {{ cliente.apellido }}</h3>
+            <p class="item-info">Teléfono: {{ cliente.telefono }}</p>
+            <p class="item-info">Correo: {{ cliente.correo }}</p>
+        </a>
+    </li>
+    {% empty %}
+    <li class="no-items">No hay clientes registrados.</li> {# Renombrado #}
+    {% endfor %}
+</ul>
+{% endblock %}
